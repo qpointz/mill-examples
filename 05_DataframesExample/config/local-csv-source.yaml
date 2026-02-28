@@ -1,0 +1,158 @@
+name: skymill
+storage:
+  type: local
+  rootPath: /data/skymill/csv
+readers:
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cities.csv"
+        table: cities
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "segments.csv"
+        table: segments
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "aircraft_types.csv"
+        table: aircraft_types
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "aircraft.csv"
+        table: aircraft
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "passenger.csv"
+        table: passenger
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "flight_instances.csv"
+        table: flight_instances
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cargo_flights.csv"
+        table: cargo_flights
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "bookings.csv"
+        table: bookings
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "ticket_prices.csv"
+        table: ticket_prices
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "loyalty_earnings.csv"
+        table: loyalty_earnings
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "delays.csv"
+        table: delays
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cancellations.csv"
+        table: cancellations
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "ratings.csv"
+        table: ratings
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "countries.csv"
+        table: countries
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cargo_clients.csv"
+        table: cargo_clients
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cargo_types.csv"
+        table: cargo_types
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "cargo_shipments.csv"
+        table: cargo_shipments

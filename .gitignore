@@ -1,0 +1,4 @@
+.venv
+.mill/*
+__pycache__
+!.mill/services.manifest.json

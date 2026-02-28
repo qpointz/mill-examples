@@ -1,0 +1,4 @@
+{"id":1,"name":"containers","description":"Standard shipping containers (boxes, pallets)"}
+{"id":2,"name":"bulk","description":"Loose bulk goods (grains, minerals)"}
+{"id":3,"name":"refrigerated","description":"Temperature-controlled perishables"}
+{"id":4,"name":"vehicles","description":"Cars, trucks, and other vehicles"}

@@ -1,0 +1,7 @@
+mill:
+  data:
+    backend:
+      type: flow
+      flow:
+        sources:
+          - /config/local-csv-source.yaml

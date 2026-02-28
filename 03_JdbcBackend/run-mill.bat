@@ -1,0 +1,11 @@
+@echo off
+setlocal
+
+set "SCRIPT_DIR=%~dp0"
+
+docker run --rm ^
+  -p "8080:8080" -p "9090:9090" ^
+  -v "%SCRIPT_DIR%..\data:/data:ro" ^
+  -v "%SCRIPT_DIR%config:/config:ro" ^
+  --name mill-jdbc-h2 ^
+  qpointz/mill-service:v0.6.1

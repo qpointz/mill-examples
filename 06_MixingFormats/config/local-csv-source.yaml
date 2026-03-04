@@ -1,0 +1,100 @@
+name: skymill
+storage:
+  type: local
+  rootPath: /data/skymill
+readers:
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "csv/cities.csv"
+        table: cities
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "csv/segments.csv"
+        table: segments
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "csv/bookings.csv"
+        table: bookings
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "csv/cargo_clients.csv"
+        table: cargo_clients
+  - type: csv
+    format:
+      delimiter: ";"
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "csv/cargo_types.csv"
+        table: cargo_types
+  - type: excel
+    format:
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "excel/ticket_prices.xlsx"
+        table: ticket_prices
+  - type: parquet
+    table:
+      mapping:
+        type: glob
+        pattern: "parquet/flight_instances.parquet"
+        table: flight_instances
+  - type: parquet
+    table:
+      mapping:
+        type: glob
+        pattern: "parquet/cargo_shipments.parquet"
+        table: cargo_shipments
+  - type: parquet
+    table:
+      mapping:
+        type: glob
+        pattern: "parquet/cargo_flights.parquet"
+        table: cargo_flights
+  - type: excel
+    format:
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "excel/aircraft.xlsx"
+        table: aircraft
+  - type: excel
+    format:
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "excel/aircraft_types.xlsx"
+        table: aircraft_types
+  - type: excel
+    format:
+      hasHeader: true
+    table:
+      mapping:
+        type: glob
+        pattern: "excel/cancellations.xlsx"
+        table: cancellations

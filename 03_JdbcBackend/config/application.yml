@@ -1,0 +1,14 @@
+mill:
+  data:
+    sql:
+      dialect: calcite
+    conventions:
+      caseSensitive: "false"
+    backend:
+      type: jdbc
+      jdbc:
+        url: "jdbc:h2:mem:skymill;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM '/data/skymill/skymill.sql'"
+        driver: "org.h2.Driver"
+        username: "sa"
+        password: ""
+        target-schema: "SKYMILL"

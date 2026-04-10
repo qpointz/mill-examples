@@ -8,4 +8,4 @@ docker run --rm ^
   -v "%SCRIPT_DIR%..\data:/data:ro" ^
   -v "%SCRIPT_DIR%config:/config:ro" ^
   --name mill-local-csv ^
-  qpointz/mill-service:v0.6.1
+  qpointz/mill-service-samples:0.8.0

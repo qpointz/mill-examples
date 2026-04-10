@@ -1,2 +1,2 @@
-qpointz-mill-py[pandas]
+qpointz-mill-py[pandas]==0.7.0
 tabulate

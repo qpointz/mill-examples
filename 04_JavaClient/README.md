@@ -57,7 +57,7 @@ docker run -ti --rm \
   -v "$(pwd)/../data:/data:ro" \
   -v "$(pwd)/config:/config:ro" \
   --name mill-local-csv \
-  qpointz/mill-service:v0.6.1
+  qpointz/mill-service-samples:0.8.0
 ```
 
 ### Windows PowerShell
@@ -68,7 +68,7 @@ docker run -ti --rm `
   -v "${PWD}/../data:/data:ro" `
   -v "${PWD}/config:/config:ro" `
   --name mill-local-csv `
-  qpointz/mill-service:v0.6.1
+  qpointz/mill-service-samples:0.8.0
 ```
 
 Keep this terminal running.

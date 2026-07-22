@@ -24,9 +24,9 @@ experiments:
     path: "./{model-name}.xlsx"
     params:
       mode: sheet
-  # write_avro:
-  #   type: avro
-  #   path: "./avro/{dataset-name}.avro"      
+  write_avro:
+    type: avro
+    path: "./avro/{dataset-name}.avro"      
   write_json:
     type: json
     path: "./json/{dataset-name}.jsonl"  

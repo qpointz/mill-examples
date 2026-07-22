@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.qpointz.mill:mill-jdbc-driver:0.6.1")
+    implementation("io.qpointz.mill:mill-jdbc-driver:0.7.0")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

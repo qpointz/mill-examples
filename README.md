@@ -27,5 +27,13 @@ The examples are organized around three onboarding questions:
   Mount local CSV files into Docker, register them via Flow source config, and query from Python.
 - Example #003 JDBC Backend (H2 Init Script): `03_JdbcBackend/README.md`  
   Run Mill JDBC backend with in-memory H2 initialized from `data/skymill/skymill.sql`, then query from Python.
+- Example #004 Java JDBC Client: `04_JavaClient/README.md`  
+  Connect a Gradle-based Java sample to Mill through the JDBC driver.
+- Example #005 DataFrames: `05_DataframesExample/README.md`  
+  pandas-style flows over Mill from Python.
+- Example #006 Mixing Formats: `06_MixingFormats/README.md`  
+  CSV, Parquet, and Excel together in one Flow-backed demo.
+- Example #007 Metadata Platform HTTP: `07_MetadataPlatform/README.md`  
+  Use `mill.metadata` (`qpointz-mill-py`) against the Spring HTTP origin: list scopes and preview canonical metadata export (YAML/JSON).
 
 See `docs/workitems/WI-001-bootstrap-mill-examples.md` for the first delivery item.

@@ -1,2 +1,2 @@
-qpointz-mill-py[all]
+qpointz-mill-py[all]==0.7.0
 tabulate

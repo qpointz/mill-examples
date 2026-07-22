@@ -61,7 +61,7 @@ Quick option (recommended):
 Equivalent explicit Docker command:
 
 ```bash
-docker run -ti --rm -p "8080:8080" -p "9090:9090" --name mill qpointz/mill-service-samples:v0.6.1 
+docker run -ti --rm -p "8080:8080" -p "9090:9090" --name mill qpointz/mill-service-samples:0.8.0 
 ```
 
 Keep this terminal running.

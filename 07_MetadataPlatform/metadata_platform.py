@@ -26,6 +26,33 @@ from mill.metadata.dto import MetadataEntityDto
 
 ORIGIN = os.environ.get("MILL_HTTP_ORIGIN", "http://localhost:8080")
 SCOPE_FOR_FACETS = os.environ.get("MILL_METADATA_SCOPE", "global")
+MILL_URN_PREFIX = "urn:mill/"
+FACET_TYPE_URN_PREFIX = "urn:mill/metadata/facet-type:"
+
+
+def entity_path_ref(entity_urn: str) -> str:
+    """Encode a full Mill URN as the server's URL-safe ``UrnSlug`` path key.
+
+    ``qpointz-mill-py==0.8.0`` percent-encodes ``/`` as ``%2F``. Tomcat rejects
+    encoded slashes before the metadata controller can decode them, so pass the
+    equivalent slash-free ``UrnSlug`` to entity path methods instead.
+    """
+    value = entity_urn.strip()
+    if not value.lower().startswith(MILL_URN_PREFIX):
+        raise ValueError(f"Expected a full Mill entity URN, got: {entity_urn!r}")
+    return value[4:].replace("-", "--").replace("/", "-")
+
+
+def facet_type_path_ref(type_key: str) -> str:
+    """Return the local facet-type key accepted in metadata URL paths."""
+    value = type_key.strip()
+    if value.lower().startswith(FACET_TYPE_URN_PREFIX):
+        return value[len(FACET_TYPE_URN_PREFIX):]
+    if value.lower().startswith("urn:"):
+        raise ValueError(f"Expected a Mill facet-type URN or local key, got: {type_key!r}")
+    if not value:
+        raise ValueError("Facet-type key must not be blank")
+    return value
 
 
 def _credential() -> BasicAuth | None:
@@ -90,7 +117,7 @@ def example_fetch_facets_for_table(client: MetadataClient, table_entity_urn: str
     _hline("Example: facets on target table entity")
     print(f"Table URN: {table_entity_urn}")
     facets = client.get_entity_facets(
-        table_entity_urn,
+        entity_path_ref(table_entity_urn),
         scope=SCOPE_FOR_FACETS if SCOPE_FOR_FACETS else None,
     )
     if not facets:
@@ -153,7 +180,7 @@ def example_register_demo_facet_type(client: MetadataClient, slug: str) -> str |
     except Exception as exc:  # noqa: BLE001
         print(f"register_facet_type failed (possibly already registered): {exc}", file=sys.stderr)
         try:
-            got = client.get_facet_type(facet_type_urn)
+            got = client.get_facet_type(facet_type_path_ref(facet_type_urn))
             print(f"(re-using existing facet type: {got.type_key})")
             return got.type_key
         except Exception as exc2:  # noqa: BLE001
@@ -174,8 +201,8 @@ def example_assign_demo_facet(
     _hline("Example: assign facet to table")
     payload = {"note": "assigned from mill-py metadata_platform.py example"}
     row = client.assign_facet(
-        table_entity_urn,
-        facet_type_ref,
+        entity_path_ref(table_entity_urn),
+        facet_type_path_ref(facet_type_ref),
         payload,
         scope=SCOPE_FOR_FACETS if SCOPE_FOR_FACETS else None,
     )
@@ -202,7 +229,7 @@ def example_list_facets_on_table_again(client: MetadataClient, table_entity_urn:
     """``GET …/entities/{id}/facets`` — show merged facets after assignment."""
     _hline("Example: merged facets on table (after assign)")
     facets = client.get_entity_facets(
-        table_entity_urn,
+        entity_path_ref(table_entity_urn),
         scope=SCOPE_FOR_FACETS if SCOPE_FOR_FACETS else None,
     )
     for row in facets:
@@ -272,7 +299,8 @@ def main() -> int:
         print(f"Error: {exc}", file=sys.stderr)
         print(
             "\nHints: Mill must expose ``/api/v1/metadata`` on the HTTP origin; "
-            "set MILL_METADATA_SCOPE if ``global`` is wrong for your deployment.",
+            "set MILL_HTTP_USER/MILL_HTTP_PASSWORD for metadata writes and "
+            "MILL_METADATA_SCOPE if ``global`` is wrong for your deployment.",
             file=sys.stderr,
         )
         return 1

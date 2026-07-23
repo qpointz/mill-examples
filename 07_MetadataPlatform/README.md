@@ -14,7 +14,7 @@ Assume your current directory is `07_MetadataPlatform/`.
 
 ## Objective
 
-1. Start the sample Mill service in Docker (same image as QuickStart).
+1. Start the sample Mill service in Docker with its local Basic-auth profile.
 2. Run `metadata_platform.py`. The script is split into **named functions** (`example_*`) — one block per workflow:
    - **Entities** — list schema / table / attribute catalog entities (`list_entities` with `kind=…`).
    - **Facets on a table** — merged facet rows via `get_entity_facets` before and after changes.
@@ -54,8 +54,15 @@ Installs `qpointz-mill-py` from PyPI — same idea as the other numbered example
 Or explicitly:
 
 ```bash
-docker run -ti --rm -p "8080:8080" -p "9090:9090" --name mill qpointz/mill-service-samples:0.8.0
+docker run -ti --rm \
+  -p "8080:8080" -p "9090:9090" \
+  -e "SPRING_PROFILES_ACTIVE=skymill,secure-minimal" \
+  --name mill \
+  qpointz/mill-service-samples:0.8.0
 ```
+
+The bundled local-only credentials are `admin` / `admin`. Do not reuse them in
+any shared or production environment.
 
 Keep that terminal open.
 
@@ -63,7 +70,17 @@ Keep that terminal open.
 
 In a second terminal, from `07_MetadataPlatform/`:
 
+### Linux / macOS
+
 ```bash
+MILL_HTTP_USER=admin MILL_HTTP_PASSWORD=admin python metadata_platform.py
+```
+
+### Windows PowerShell
+
+```powershell
+$env:MILL_HTTP_USER="admin"
+$env:MILL_HTTP_PASSWORD="admin"
 python metadata_platform.py
 ```
 
@@ -74,7 +91,7 @@ Pick a table automatically from `list_entities(kind="table")`, or set `MILL_TABL
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | `MILL_HTTP_ORIGIN` | `http://localhost:8080` | Mill **HTTP base URL** (no path suffix). |
-| `MILL_HTTP_USER` / `MILL_HTTP_PASSWORD` | (empty) | Optional **Basic** auth if your deployment requires it. |
+| `MILL_HTTP_USER` / `MILL_HTTP_PASSWORD` | (empty) | **Basic** auth credentials. Required for facet writes; the bundled secure sample uses `admin` / `admin`. |
 | `MILL_METADATA_SCOPE` | `global` | Scope key passed to **facet** read/assign (`assign_facet`, `get_entity_facets`). Use the value your deployment expects (short `global` vs full `urn:mill/metadata/scope:global`). |
 | `MILL_TABLE_ENTITY_URN` | *(auto)* | If set, overrides table selection (e.g. `urn:mill/model/table:skymill.cities`). |
 | `MILL_DEMO_FACET_SLUG` | *(random)* | Last segment of `urn:mill/metadata/facet-type:<slug>` for the demo facet type; set to re-run against the same slug. |
@@ -87,6 +104,8 @@ Facet flow only:
 
 ```powershell
 $env:MILL_HTTP_ORIGIN="http://localhost:8080"
+$env:MILL_HTTP_USER="admin"
+$env:MILL_HTTP_PASSWORD="admin"
 $env:MILL_METADATA_SCOPE="global"
 $env:MILL_TABLE_ENTITY_URN="urn:mill/model/table:skymill.cities"
 python metadata_platform.py
@@ -97,8 +116,18 @@ Include export snippet:
 ```powershell
 $env:MILL_METADATA_SHOW_EXPORT="true"
 $env:MILL_METADATA_EXPORT_FORMAT="yaml"
+$env:MILL_HTTP_USER="admin"
+$env:MILL_HTTP_PASSWORD="admin"
 python metadata_platform.py
 ```
+
+## Client 0.8.0 path compatibility
+
+Metadata entity identifiers are full URNs containing `/`, but Tomcat rejects
+percent-encoded path separators (`%2F`) before the request reaches the metadata
+controller. This example converts entity URNs to Mill's slash-free `UrnSlug`
+representation and facet-type URNs to their namespace-local path keys before
+calling path-based `qpointz-mill-py` methods.
 
 ## Related APIs in mill-py
 
